@@ -1,10 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
+
 import { ScrollReveal } from "./ScrollReveal";
+import { VibeCoding } from "./VibeCoding";
 import { WorkflowScreenshot } from "./WorkflowScreenshot";
 import { ImagePopup } from "./ImagePopup";
 import { AnimatedSignature } from "./AnimatedSignature";
 import { AboutStats } from "./AboutStats";
+import { AboutIntroHeading } from "./AboutIntroHeading";
 import { siteConfig } from "@/lib/site-config";
 
 export function About() {
@@ -12,7 +14,7 @@ export function About() {
     <div className="container">
       <div className="about-heading-row">
         <h1 id="about-heading">About Me</h1>
-        <Link className="text-link" href="/#work">Explore the video samples</Link>
+
       </div>
       <div className="about-layout">
         <ScrollReveal className="about-card about-profile">
@@ -21,14 +23,14 @@ export function About() {
             <Image className="about-photo" src="/assets/images/david-about-black-shirt.webp" alt="David wearing glasses, a black shirt and white trousers, seated in a lounge" width={1086} height={1448} sizes="(max-width: 899px) min(100vw - 40px, 420px), 400px" />
           </div>
           <div className="about-profile-footer">
-            <AnimatedSignature />
+            <AnimatedSignature onView />
             <p>{siteConfig.role}</p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal className="about-card about-copy">
           <p className="about-eyebrow">Hi, I&apos;m David</p>
-          <h2 className="about-intro">I edit videos and create AI-powered ads for brands and creators.</h2>
+          <AboutIntroHeading />
           <p className="about-summary">I bring footage, scripts and ideas together through clear storytelling, purposeful pacing, and visuals that support the message.</p>
         </ScrollReveal>
 
@@ -44,23 +46,25 @@ export function About() {
           </dl>
         </ScrollReveal>
 
-        <ScrollReveal className="about-card about-automation">
-          <div className="about-supporting-copy">
-            <p className="about-eyebrow">Beyond the timeline</p>
-            <h2>Creative work.<br />Smarter workflows.</h2>
-            <p>I build n8n workflows for AI news digests and inbox alerts. One summarizes AI and tech news for Discord and Obsidian. Another checks Gmail metadata, uses Groq to classify potential leads, and sends relevant alerts to my WhatsApp.</p>
-            <p className="about-enlarge-hint">Select the workflow to enlarge <span aria-hidden="true">↗</span></p>
-          </div>
-          <div className="about-workflow-examples">
-            <figure>
-              <WorkflowScreenshot />
-              <figcaption className="about-media-caption">AI news digest → Discord &amp; Obsidian</figcaption>
-            </figure>
-            <figure>
-              <ImagePopup source="/assets/images/gmail-whatsapp-workflow.png" description="n8n workflow checking Gmail metadata every 15 minutes, classifying possible leads with Groq, sending relevant WhatsApp alerts, and remembering accepted notifications" title="Gmail to WhatsApp automation" width={1661} height={692} sizes="(max-width: 767px) 100vw, 950px" unoptimized />
-              <figcaption className="about-media-caption">Gmail → AI lead classification → WhatsApp alerts</figcaption>
-            </figure>
-          </div>
+        <ScrollReveal className="workflow-slot">
+          <VibeCoding>
+            <div className="about-supporting-copy">
+              <p className="about-eyebrow">Beyond the timeline</p>
+              <h2>Creative work.<br />Smarter workflows.</h2>
+              <p>I build n8n workflows for AI news digests and inbox alerts. One summarizes AI and tech news for Discord and Obsidian. Another checks Gmail metadata, uses Groq to classify potential leads, and sends relevant alerts to my WhatsApp.</p>
+              <p className="about-enlarge-hint">Select the workflow to enlarge <span aria-hidden="true">↗</span></p>
+            </div>
+            <div className="about-workflow-examples">
+              <figure>
+                <WorkflowScreenshot />
+                <figcaption className="about-media-caption">AI news digest → Discord &amp; Obsidian</figcaption>
+              </figure>
+              <figure>
+                <ImagePopup source="/assets/images/gmail-whatsapp-workflow.png" description="n8n workflow checking Gmail metadata every 15 minutes, classifying possible leads with Groq, sending relevant WhatsApp alerts, and remembering accepted notifications" title="Gmail to WhatsApp automation" width={1661} height={692} sizes="(max-width: 767px) 100vw, 950px" unoptimized />
+                <figcaption className="about-media-caption">Gmail → AI lead classification → WhatsApp alerts</figcaption>
+              </figure>
+            </div>
+          </VibeCoding>
         </ScrollReveal>
 
         <ScrollReveal className="about-card about-artwork">
@@ -92,7 +96,10 @@ export function About() {
             <p>Video editing is my main focus, supported by skills in content strategy, vibe coding, AI automation, and digital art.</p>
             <dl>
               <div><dt>Content strategy</dt><dd>I help shape content ideas, hooks, and messaging around the audience, platform, and purpose of each video.</dd></div>
-              <div><dt>Vibe coding</dt><dd>I use AI-assisted coding to build websites and practical tools, turning ideas into working prototypes and refining them through testing.</dd></div>
+              <div>
+                <dt>Vibe coding</dt>
+                <dd>I use AI-assisted coding to build personal websites and tools for my editing workflow.</dd>
+              </div>
               <div><dt>AI automation</dt><dd>I explore n8n and AI-powered workflows to connect tools, reduce repetitive tasks, and make creative production easier to manage.</dd></div>
               <div><dt>Digital art &amp; Canva design</dt><dd>I create storybook visuals, cover designs, and promotional graphics using Canva, combining imagery, typography, and layout.</dd></div>
             </dl>

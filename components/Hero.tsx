@@ -1,6 +1,7 @@
 ﻿import { siteConfig } from "@/lib/site-config";
 
 import { PortraitCard } from "@/components/PortraitCard";
+import { ScrollDownHint } from "@/components/ScrollDownHint";
 
 export function Hero() {
   return <section className="hero" id="home" aria-labelledby="hero-heading">
@@ -11,5 +12,6 @@ export function Hero() {
       </div>
       <PortraitCard />
     </div>
+    <ScrollDownHint />
   </section>;
 }

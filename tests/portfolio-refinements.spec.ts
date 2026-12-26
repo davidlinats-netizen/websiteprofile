@@ -1,26 +1,25 @@
 import { test, expect } from '@playwright/test';
 test.use({ channel: 'chrome', reducedMotion: 'no-preference' });
-test('gallery filters do not replace standalone feature; nav, tools and motion', async ({ page }) => {
+test('featured showreel is removed; gallery filters, nav, tools and motion work', async ({ page }) => {
   await page.setViewportSize({width:1280,height:900});
   await page.goto('http://127.0.0.1:3210/');
   const nav = page.getByRole('navigation', {name:'Main navigation'});
   await expect(nav.getByRole('link').nth(0)).toHaveText('About');
   await expect(nav.getByRole('link').nth(1)).toHaveText('Work');
-  const stage = page.locator('.work-inline-stage');
+  await expect(page.locator('.work-inline-stage')).toHaveCount(0);
+  await expect(page.getByText('Featured showreel')).toHaveCount(0);
   const toolbar = page.locator('.work-toolbar');
-  expect((await toolbar.boundingBox())!.y).toBeGreaterThan((await stage.boundingBox())!.y + (await stage.boundingBox())!.height);
+  await expect(toolbar).toBeVisible();
   await page.getByRole('button',{name:'Talking Head',exact:true}).click();
-  await expect(stage.getByRole('heading',{name:'Sea-view property tour'})).toBeVisible();
   await page.locator('.video-card').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
-  const icon = page.locator('.service-item svg').first();
-  await page.locator('.service-item').first().hover();
-  expect(await icon.evaluate(el=>getComputedStyle(el).animationName)).not.toBe('none');
+  await page.locator('.service-card').first().hover();
+  const icon = page.locator('.service-card svg').first();
+  expect(await icon.isVisible()).toBe(true);
   expect((await page.locator('.tools-category').first().boundingBox())!.height).toBeLessThan(260);
   await expect(page.locator('.blueprint-background')).toHaveCount(1);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  expect(await icon.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+  await expect(page.locator('.services-bento')).toBeVisible();
 });
 test('expanded About and compact mobile layout',async({page})=>{
   await page.setViewportSize({width:390,height:844});
@@ -30,6 +29,7 @@ test('expanded About and compact mobile layout',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.screenshot({path:'cache/about-refined-mobile.png',fullPage:true});
   await page.goto('http://127.0.0.1:3210/');
-  await expect(page.locator('.tools-category')).toHaveCount(5);
+  await expect(page.locator('.tools-category')).toHaveCount(2);
+  await expect(page.locator('.portrait-hint')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

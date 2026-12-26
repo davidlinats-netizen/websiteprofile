@@ -2,13 +2,25 @@
 
 import { useEffect, useRef } from "react";
 
-// Current owner-supplied figures. Editing hours are an estimate, not a tracked minimum.
+// Current owner-supplied figures.
 const stats = [
-  { label: "Videos edited", value: 200, suffix: "+" },
-  { label: "Avg. turnaround", text: "48 hrs" },
-  { label: "Estimated editing time", value: 3000, prefix: "~", unit: "hrs" },
+  { label: "Videos edited", caption: "Short-form, ads & UGC", value: 200, suffix: "+", icon: "video" },
+  { label: "Avg. turnaround", caption: "Typical first draft", value: 48, unit: "hrs", icon: "clock" },
 ] as const;
 const formatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+
+function StatIcon({ kind }: { kind: "video" | "clock" }) {
+  if (kind === "video") {
+    return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2.5" />
+      <path d="M10 9.5 15 12l-5 2.5z" />
+    </svg>;
+  }
+  return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>;
+}
 
 export function AboutStats() {
   const ref = useRef<HTMLDListElement>(null);
@@ -72,18 +84,29 @@ export function AboutStats() {
     };
   }, []);
 
-  return <dl ref={ref} className="about-stats" aria-label="Editing at a glance" data-phase="static">
+  return <dl ref={ref} className="about-card about-stats" aria-label="Editing at a glance" data-phase="static">
     {stats.map(stat => {
-      const prefix = "prefix" in stat ? stat.prefix : "";
-      const suffix = "suffix" in stat ? stat.suffix : "";
-      const unit = "unit" in stat ? stat.unit : "";
-      const value = "value" in stat ? formatter.format(stat.value) : stat.text;
-      return <div className="about-card about-stat" key={stat.label}>
-        <dt>{stat.label}</dt>
-        <dd>{"value" in stat ? <>
-          <span className="about-stat-accessible">{prefix}{value}{suffix}{unit ? ` ${unit}` : ""}</span>
-          <span aria-hidden="true">{prefix}<span className="about-stat-value" data-count-to={stat.value}>{value}</span>{suffix}{unit && <> <span className="about-stat-unit">{unit}</span></>}</span>
-        </> : value}</dd>
+      const value = formatter.format(stat.value);
+      const accessibleText = "suffix" in stat ? `${value}${stat.suffix}` : `${value} ${stat.unit}`;
+      return <div className="about-stat" key={stat.label}>
+        <div className="about-stat-main">
+          <dt>
+            <span className="about-stat-title">{stat.label}</span>
+            <span className="about-stat-sub">{stat.caption}</span>
+          </dt>
+          <dd>
+            <span className="about-stat-accessible">{accessibleText}</span>
+            <span aria-hidden="true">
+              <span className="about-stat-value" data-count-to={stat.value}>{value}</span>
+              {"suffix" in stat
+                ? <span className="about-stat-plus">{stat.suffix}</span>
+                : <> <span className="about-stat-unit">{stat.unit}</span></>}
+            </span>
+          </dd>
+        </div>
+        <span className="about-stat-icon" aria-hidden="true">
+          <StatIcon kind={stat.icon} />
+        </span>
       </div>;
     })}
   </dl>;

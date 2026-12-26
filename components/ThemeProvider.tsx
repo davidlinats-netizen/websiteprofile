@@ -3,7 +3,7 @@
 import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 
 type Theme = "dark" | "light";
-const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext<{ theme: Theme; toggle: (origin?: HTMLElement) => void }>({ theme: "dark", toggle: () => {} });
 function subscribe(callback: () => void) {
   window.addEventListener("themechange", callback);
   window.addEventListener("storage", callback);
@@ -13,10 +13,13 @@ function snapshot(): Theme { return document.documentElement.dataset.theme === "
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const theme = useSyncExternalStore(subscribe, snapshot, () => "dark" as Theme);
-  function toggle() {
+  function toggle(origin?: HTMLElement) {
     const next = snapshot() === "dark" ? "light" : "dark";
+    const bounds = origin?.getBoundingClientRect();
     const apply = () => {
-      document.documentElement.dataset.theme = next;
+      const root = document.documentElement;
+      root.style.setProperty("--theme-reveal-origin", bounds ? `${bounds.left + bounds.width / 2}px ${bounds.top + bounds.height / 2}px` : "50% 50%");
+      root.dataset.theme = next;
       try { localStorage.setItem("daviid-theme", next); } catch { /* Private browsing still supports the toggle. */ }
       window.dispatchEvent(new Event("themechange"));
     };

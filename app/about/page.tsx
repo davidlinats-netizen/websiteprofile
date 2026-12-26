@@ -9,7 +9,6 @@ export const metadata: Metadata = { title: "About David | DAVID", description: "
 
 export default function AboutPage() {
   return <><BlueprintBackground /><Header isAboutPage /><main id="main" className="about-page">
-    <div className="container"><Link className="text-link about-back" href="/">Back to portfolio</Link></div>
     <About />
     <footer className="container site-footer"><Link className="wordmark" href="/" aria-label="DAVID home">DAVID</Link><span>&copy; 2026 David Linatoc. All rights reserved.</span></footer>
   </main></>;

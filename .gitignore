@@ -13,3 +13,6 @@ npm-debug.log*
 cache/
 test-results/
 npm.cmd
+
+.vercel
+.env*

@@ -43,19 +43,27 @@ export const services = [
 export const serviceWorkflows = [
   {
     "title": "Editing your footage",
-    "description": "You send the raw video. I edit the finished piece."
+    "input": "You send the raw video.",
+    "description": "I edit the finished piece."
   },
   {
     "title": "Creating AI videos",
-    "description": "You send the script. I generate the visuals, presenter or avatar, voiceover, music, and sound effects, then handle the final edit."
+    "input": "You send the script.",
+    "description": "I generate the visuals, presenter or avatar, voiceover, music, and sound effects, then handle the final edit."
   }
 ] as const;
 
 // Existing owner-supplied logos and approved additions. See public/assets/logos/SOURCES.md.
 export const toolLogos = [
   {
-    "name": "Adobe Premiere Pro",
-    "file": "adobe-premiere-pro.webp",
+    "name": "CapCut",
+    "file": "capcut.webp",
+    "darkFile": "capcut-light.webp",
+    "category": "editing"
+  },
+  {
+    "name": "Descript",
+    "file": "descript.svg",
     "category": "editing"
   },
   {
@@ -64,25 +72,9 @@ export const toolLogos = [
     "category": "editing"
   },
   {
-    "name": "CapCut",
-    "file": "capcut.webp",
-    "darkFile": "capcut-light.webp",
+    "name": "Frame.io",
+    "file": "frame-io.png",
     "category": "editing"
-  },
-  {
-    "name": "Gmail",
-    "file": "gmail.webp",
-    "category": "communication"
-  },
-  {
-    "name": "Google Drive",
-    "file": "google-drive.webp",
-    "category": "storage"
-  },
-  {
-    "name": "Google Gemini",
-    "file": "google-gemini-icon.webp",
-    "category": "ai"
   },
   {
     "name": "HeyGen",
@@ -96,115 +88,35 @@ export const toolLogos = [
     "category": "ai"
   },
   {
-    "name": "OpenAI",
-    "file": "openai.webp",
-    "category": "ai"
-  },
-  {
-    "name": "Telegram",
-    "file": "telegram.webp",
-    "category": "communication"
-  },
-  {
-    "name": "Lark",
-    "file": "lark.webp",
-    "category": "communication"
-  },
-  {
-    "name": "Trello",
-    "file": "trello.webp",
-    "category": "planning"
-  },
-  {
-    "name": "WhatsApp",
-    "file": "whatsapp.webp",
-    "category": "communication"
-  },
-  {
-    "name": "Adobe After Effects",
-    "file": "adobe-after-effects.svg",
-    "category": "editing"
-  },
-  {
     "name": "ElevenLabs",
     "file": "elevenlabs.svg",
     "darkFile": "elevenlabs-light.svg",
     "category": "ai"
   },
   {
-    "name": "Slack",
-    "file": "slack.svg",
-    "category": "communication"
+    "name": "OpenAI",
+    "file": "openai.webp",
+    "category": "ai"
   },
   {
-    "name": "Google Meet",
-    "file": "google-meet.svg",
-    "category": "communication"
+    "name": "Google Gemini",
+    "file": "google-gemini-icon.webp",
+    "category": "ai"
   },
   {
-    "name": "Dropbox",
-    "file": "dropbox.svg",
-    "category": "storage"
-  },
-  {
-    "name": "Frame.io",
-    "file": "frame-io.png",
-    "category": "storage"
-  },
-  {
-    "name": "Descript",
-    "file": "descript.svg",
-    "category": "editing"
-  },
-  {
-    "name": "WeTransfer",
-    "file": "wetransfer.svg",
-    "darkFile": "wetransfer-light.svg",
-    "category": "storage"
-  },
-  {
-    "name": "OneDrive",
-    "file": "onedrive.svg",
-    "category": "storage"
-  },
-  {
-    "name": "Discord",
-    "file": "discord.svg",
-    "category": "communication"
-  },
-  {
-    "name": "Zoom",
-    "file": "zoom.svg",
-    "category": "communication"
-  },
-  {
-    "name": "monday.com",
-    "file": "monday.svg",
-    "category": "planning"
-  },
-  { "name": "Hubstaff", "file": "hubstaff.png", "category": "planning" },
-  { "name": "Claude", "file": "claude-color.webp", "category": "ai" }
+    "name": "Claude",
+    "file": "claude-color.webp",
+    "category": "ai"
+  }
 ] as const;
 
 export const toolCategories = [
   {
     "id": "editing",
-    "title": "Editing & design"
+    "title": "Editing & post"
   },
   {
     "id": "ai",
     "title": "AI creation"
-  },
-  {
-    "id": "communication",
-    "title": "Communication"
-  },
-  {
-    "id": "storage",
-    "title": "Storage & delivery"
-  },
-  {
-    "id": "planning",
-    "title": "Planning & coordination"
   }
 ] as const;

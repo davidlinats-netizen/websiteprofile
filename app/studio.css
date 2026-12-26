@@ -88,12 +88,9 @@ html { scroll-padding-top:110px; }
 .work-footer { align-items:center; margin-top:18px; font-size:12px; }
 .gallery-controls { display:flex; gap:10px; }
 .services-section { background:color-mix(in srgb,var(--surface) 85%,transparent); border:0; border-radius:32px; margin-inline:24px; }
-.services-intro h2 { font-size:clamp(48px,4.6vw,68px); }
-.services-grid { gap:34px; }
-.service-item { position:relative; padding:20px 0 28px; }
-.service-item svg { color:var(--lilac); margin-bottom:18px; }
-.service-item h3 { font-size:17px; }
-.service-item p { font-size:13px; }
+
+
+
 
 .tools-section { padding-block:80px; }
 .tools-heading h2 { font-size:50px; }
@@ -127,7 +124,7 @@ html { scroll-padding-top:110px; }
   .work-section { padding-top:35px; }.section-title-row h2 { font-size:58px; }.work-introduction { margin-top:22px; font-size:12px; }.work-introduction br { display:none; }
   .category-filters { flex-wrap:nowrap; overflow-x:auto; padding:4px 2px 12px; scrollbar-width:thin; }.filter-button { flex-shrink:0; font-size:11px; padding:9px 14px; }.work-toolbar { margin-block:24px 10px; }
   .studio-filmstrip .video-card { width:min(72vw,300px); }.work-footer { font-size:11px; gap:12px; }
-  .services-section,.contact-section { margin-inline:10px; border-radius:22px; }.services-intro h2 { font-size:48px; }.services-grid { gap:18px; }.service-item { padding:14px 0 24px; }.service-item svg { margin-top:4px; }
+  .services-section,.contact-section { margin-inline:10px; border-radius:22px; }
   .tools-heading h2 { font-size:42px; }.contact-section { border-radius:22px 22px 0 0; padding-bottom:0; }.contact-section h2 { font-size:clamp(58px,13vw,90px); }.site-footer { margin-top:50px; }
 }
 @media (hover:none) { .play-indicator { opacity:1; transform:translate(-50%,-50%); width:44px; height:44px; } }
