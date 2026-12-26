@@ -1,6 +1,6 @@
 export const categories = ["Promotional Ads", "Real Estate", "Repurposed Content", "Talking Head", "AI UGC"] as const;
 export type Category = (typeof categories)[number];
-export type PortfolioVideo = { id: string; title: string; description: string; category: Category; contentWarning?: string };
+export type PortfolioVideo = { id: string; title: string; description: string; category: Category; poster?: string; contentWarning?: string };
 const parasiteContentWarning = "This video contains graphic close-up footage of parasites that some viewers may find disturbing or unsettling. Viewer discretion is advised.";
 export const videos: PortfolioVideo[] = [
   { id: "_gAA1AWdWvI", title: "Botanical portrait promo", description: "Green leaves frame a monochrome portrait and the campaign headline.", category: "Promotional Ads" },
@@ -18,6 +18,7 @@ export const videos: PortfolioVideo[] = [
   { id: "chQ9u0oOuYw", title: "How bank loans work", description: "A bank graphic puts loan amounts alongside the presenter’s explanation.", category: "Talking Head" },
   { id: "xf1fL1_xJJM", title: "Where deposits go", description: "Bold captions highlight the dollar amounts in a banking example.", category: "Talking Head" },
   { id: "azH8dobash8", title: "Money and travel", description: "A passport and cash illustration cuts to a traveler with a shoulder bag.", category: "Talking Head" },
+  { id: "FgNmI94jV0c", title: "Neck massager UGC ad", description: "A creator eases shoulder tension at home, demos the heat controls up close, and closes on a sunlit product shot.", category: "AI UGC", poster: "https://i.ytimg.com/vi/FgNmI94jV0c/oar2.jpg" },
   { id: "a1OZ8eJdTI0", title: "From home to the store", description: "A presenter at home and a shopper in the aisle share the frame.", category: "AI UGC" },
   { id: "9DseglobOag", title: "A morning routine", description: "A bright orange mug links a close-up at home to a bathroom scene.", category: "AI UGC" },
   { id: "LUX7yAeNL3w", title: "Two presenters, one device", description: "Two presenters hold the same white device up to the camera.", category: "AI UGC" },

@@ -12,7 +12,7 @@ function VideoCard({ video, duplicate, selected, onSelect }: { video: PortfolioV
   return <button type="button" className="video-card work-selectable-card" tabIndex={duplicate ? -1 : 0} aria-current={selected ? "true" : undefined} onClick={() => onSelect(video.id)}>
     <span className="sr-only">Select video: </span>
     <span className="video-thumbnail">
-      <Image src={"/assets/posters/" + video.id + ".jpg"} alt="" fill sizes="(max-width: 767px) 72vw, 300px" />
+      <Image src={video.poster ?? ("/assets/posters/" + video.id + ".jpg")} alt="" fill sizes="(max-width: 767px) 72vw, 300px" />
       {video.contentWarning && <span className="video-content-warning"><strong>Content warning</strong><span className="video-content-warning-body">{video.contentWarning}</span></span>}
       <span className="play-indicator" aria-hidden="true"><Play size={22} weight="fill" /></span>
     </span>
