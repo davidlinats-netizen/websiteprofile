@@ -5,10 +5,11 @@ import { chatRequestSchema, readLimitedJson } from "../lib/chat-validation";
 import { createRateLimiter, boundedLimit } from "../lib/rate-limit";
 
 test("all supplied videos are unique and category counts match the brief", () => {
-  assert.equal(videos.length, 19);
+  assert.equal(videos.length, 20);
   assert.equal(new Set(videos.map(video => video.id)).size, videos.length);
-  assert.deepEqual(categories.map(category => videos.filter(video => video.category === category).length), [3, 4, 4, 3, 5]);
+  assert.deepEqual(categories.map(category => videos.filter(video => video.category === category).length), [3, 4, 4, 3, 6]);
   assert.equal(videos.find(video => video.id === "gr_U87pLH9Q")?.category, "Promotional Ads");
+  assert.equal(videos.find(video => video.id === "F-JxaBFO5TQ")?.category, "AI UGC");
   assert.equal(videos.find(video => video.id === "FgNmI94jV0c")?.category, "AI UGC");
   assert.ok(videos.every(video => /^[\w-]{11}$/.test(video.id)));
 });
