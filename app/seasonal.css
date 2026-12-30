@@ -1,0 +1,430 @@
+/* Seasonal themes (Christmas & Happy New Year), header switcher, and animated dropdown menus. */
+
+.seasonal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 35;
+  display: none;
+}
+:root[data-season="christmas"] .seasonal-canvas,
+:root[data-season="newyear"] .seasonal-canvas {
+  display: block;
+}
+
+/* Compact 3-mode seasonal switcher in the header */
+.season-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  flex-shrink: 0;
+}
+.season-pills button {
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.season-pills button:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--raised) 70%, transparent);
+}
+.season-pills button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--raised);
+  border-color: var(--line);
+}
+.season-label-short { display: none; }
+
+@media (max-width: 767px) {
+  .header-actions { gap: 6px; }
+  .season-pills { padding: 2px; gap: 1px; }
+  .season-pills button { padding: 4px 7px; font-size: 10.5px; min-height: 28px; }
+  .season-label-full { display: none; }
+  .season-label-short { display: inline; }
+}
+
+/* Header decorative lights & starlight */
+.xmas-lights,
+.ny-shimmer {
+  display: none;
+  pointer-events: none;
+}
+
+/* Christmas Theme (Dark default) */
+:root[data-season="christmas"] {
+  --bg: #0a1410;
+  --surface: #12211b;
+  --raised: #1b3128;
+  --text: #f3f7f4;
+  --muted: #9eb7ab;
+  --line: #2a463a;
+  --accent: #e5be6a;
+  --accent-text: #121b16;
+  --gold: #ecc877;
+  --lilac: #8bd4a8;
+  --header: rgba(10, 20, 16, .92);
+}
+:root[data-season="christmas"] body {
+  background-image:
+    radial-gradient(760px 360px at 84% 0%, rgba(176, 48, 64, 0.14), transparent 72%),
+    radial-gradient(620px 320px at 22% 0%, rgba(229, 190, 106, 0.10), transparent 72%);
+  background-attachment: fixed;
+}
+:root[data-theme="light"][data-season="christmas"] {
+  --bg: #eef4f1;
+  --surface: #f7fbf9;
+  --raised: #ffffff;
+  --text: #14271f;
+  --muted: #4b655a;
+  --line: #c6d8cf;
+  --accent: #b83a47;
+  --accent-text: #fff9f5;
+  --gold: #8c5c12;
+  --lilac: #2d7052;
+  --header: rgba(238, 244, 241, .94);
+}
+:root[data-theme="light"][data-season="christmas"] body {
+  background-image:
+    radial-gradient(760px 360px at 84% 0%, rgba(184, 58, 71, 0.08), transparent 72%),
+    radial-gradient(620px 320px at 22% 0%, rgba(20, 96, 62, 0.07), transparent 72%);
+}
+:root[data-season="christmas"] .season-pills button[aria-pressed="true"] {
+  color: #fae6b8;
+  border-color: #a6823e;
+  background: linear-gradient(135deg, #2e191d 0%, #1c3529 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 150, 0.2);
+}
+:root[data-theme="light"][data-season="christmas"] .season-pills button[aria-pressed="true"] {
+  color: #fff9f5;
+  border-color: #8f2a35;
+  background: linear-gradient(135deg, #9d2f3b 0%, #1d4d38 100%);
+}
+:root[data-season="christmas"] .assistant-launcher,
+:root[data-season="christmas"] .chat-dialog {
+  --chat-text: #eef5f0;
+  --chat-muted: #9eb7ab;
+  --chat-fill: #101e18;
+  --chat-soft: #1a2f26;
+  --chat-line: #2d4b3e;
+  --chat-button: #e5be6a;
+  --chat-button-text: #121b16;
+}
+:root[data-theme="light"][data-season="christmas"] .assistant-launcher,
+:root[data-theme="light"][data-season="christmas"] .chat-dialog {
+  --chat-text: #14271f;
+  --chat-muted: #4b655a;
+  --chat-fill: #ffffff;
+  --chat-soft: #edf4f0;
+  --chat-line: #c6d8cf;
+  --chat-button: #1d4d38;
+  --chat-button-text: #ffffff;
+}
+:root[data-season="christmas"] .site-header {
+  box-shadow: 0 10px 30px rgba(3, 10, 7, 0.36), inset 0 1px 0 rgba(235, 200, 128, 0.2);
+}
+:root[data-season="christmas"] .service-card,
+:root[data-season="christmas"] .about-card,
+:root[data-season="christmas"] .contact-project-panel {
+  box-shadow: inset 0 1px 0 rgba(236, 248, 242, 0.08), 0 8px 24px rgba(3, 10, 7, 0.28);
+}
+:root[data-season="christmas"] :is(input[type="text"], input[type="search"], input[type="email"], input:not([type]), textarea, select) {
+  border-top-color: rgba(214, 236, 248, 0.52);
+}
+:root[data-season="christmas"] .xmas-lights {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -9px;
+  height: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  overflow: visible;
+}
+:root[data-season="christmas"] .xmas-lights::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(84, 128, 104, 0.6) 8%, rgba(84, 128, 104, 0.6) 92%, transparent);
+}
+:root[data-season="christmas"] .xmas-lights span {
+  position: relative;
+  width: 5px;
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 50% 50% 60% 60%;
+  background: var(--bulb, #ffd479);
+  box-shadow: 0 0 8px 1px var(--bulb, #ffd479);
+  opacity: 0.86;
+  animation: portfolio-xmas-twinkle 3.4s ease-in-out infinite;
+}
+:root[data-season="christmas"] .xmas-lights span::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: -2px;
+  width: 3px;
+  height: 2px;
+  border-radius: 1px;
+  background: #2c4639;
+}
+:root[data-season="christmas"] .xmas-lights span:nth-child(4n+1) { --bulb: #ffd479; animation-delay: 0s; }
+:root[data-season="christmas"] .xmas-lights span:nth-child(4n+2) { --bulb: #ea5e6c; animation-delay: 0.85s; }
+:root[data-season="christmas"] .xmas-lights span:nth-child(4n+3) { --bulb: #6fd69c; animation-delay: 1.7s; }
+:root[data-season="christmas"] .xmas-lights span:nth-child(4n+4) { --bulb: #87caff; animation-delay: 2.55s; }
+@keyframes portfolio-xmas-twinkle {
+  0%, 100% { opacity: 0.92; filter: brightness(1.08); }
+  50% { opacity: 0.45; filter: brightness(0.82); }
+}
+
+/* Happy New Year Theme */
+:root[data-season="newyear"] {
+  --bg: #090c18;
+  --surface: #121629;
+  --raised: #1c223c;
+  --text: #f7f3ea;
+  --muted: #a6aec8;
+  --line: #303858;
+  --accent: #f0c973;
+  --accent-text: #14121d;
+  --gold: #f5d58c;
+  --lilac: #c9b0ff;
+  --header: rgba(9, 12, 24, .92);
+}
+:root[data-season="newyear"] body {
+  background-image:
+    radial-gradient(760px 360px at 84% 0%, rgba(240, 201, 115, 0.13), transparent 72%),
+    radial-gradient(640px 340px at 26% 0%, rgba(138, 112, 232, 0.12), transparent 72%);
+  background-attachment: fixed;
+}
+:root[data-theme="light"][data-season="newyear"] {
+  --bg: #f7f4ec;
+  --surface: #fffdf8;
+  --raised: #ffffff;
+  --text: #1b1d2e;
+  --muted: #5b5e74;
+  --line: #dad3c2;
+  --accent: #b07f22;
+  --accent-text: #fffdf8;
+  --gold: #9a6c16;
+  --lilac: #6c53b8;
+  --header: rgba(247, 244, 236, .94);
+}
+:root[data-theme="light"][data-season="newyear"] body {
+  background-image:
+    radial-gradient(760px 360px at 84% 0%, rgba(196, 148, 52, 0.10), transparent 72%),
+    radial-gradient(640px 340px at 26% 0%, rgba(108, 83, 184, 0.07), transparent 72%);
+}
+:root[data-season="newyear"] .season-pills button[aria-pressed="true"] {
+  color: #fce8b6;
+  border-color: #b48d44;
+  background: linear-gradient(135deg, #272248 0%, #1d223b 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 156, 0.24);
+}
+:root[data-theme="light"][data-season="newyear"] .season-pills button[aria-pressed="true"] {
+  color: #fffdf8;
+  border-color: #8f6517;
+  background: linear-gradient(135deg, #2d2552 0%, #8f6517 100%);
+}
+:root[data-season="newyear"] .assistant-launcher,
+:root[data-season="newyear"] .chat-dialog {
+  --chat-text: #f5f1e8;
+  --chat-muted: #a6aec8;
+  --chat-fill: #101424;
+  --chat-soft: #1b213a;
+  --chat-line: #323b5c;
+  --chat-button: #f0c973;
+  --chat-button-text: #14121d;
+}
+:root[data-theme="light"][data-season="newyear"] .assistant-launcher,
+:root[data-theme="light"][data-season="newyear"] .chat-dialog {
+  --chat-text: #1b1d2e;
+  --chat-muted: #5b5e74;
+  --chat-fill: #ffffff;
+  --chat-soft: #f5f0e4;
+  --chat-line: #dad3c2;
+  --chat-button: #241f42;
+  --chat-button-text: #fffdf8;
+}
+:root[data-season="newyear"] .site-header {
+  box-shadow: 0 10px 30px rgba(4, 6, 16, 0.42), inset 0 1px 0 rgba(240, 201, 115, 0.26);
+}
+:root[data-season="newyear"] .ny-shimmer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -6px;
+  height: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: visible;
+}
+:root[data-season="newyear"] .ny-shimmer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240, 201, 115, 0.36) 18%, rgba(201, 176, 255, 0.3) 50%, rgba(240, 201, 115, 0.36) 82%, transparent);
+}
+:root[data-season="newyear"] .ny-shimmer span {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  background: var(--star, #f5d58c);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  filter: drop-shadow(0 0 5px var(--star, #f5d58c));
+  opacity: 0.86;
+  animation: portfolio-ny-sparkle 3.2s ease-in-out infinite;
+}
+:root[data-season="newyear"] .ny-shimmer span:nth-child(3n+1) { --star: #f5d58c; animation-delay: 0s; }
+:root[data-season="newyear"] .ny-shimmer span:nth-child(3n+2) { --star: #eef2ff; animation-delay: 1.05s; width: 4.5px; height: 4.5px; }
+:root[data-season="newyear"] .ny-shimmer span:nth-child(3n+3) { --star: #c9b0ff; animation-delay: 2.1s; }
+@keyframes portfolio-ny-sparkle {
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.72); }
+}
+
+/* Smooth animated themed dropdown menus (Contact project select, Stem audio select, etc.) */
+@supports (appearance: base-select) {
+  select:not([multiple]),
+  select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  }
+  select:not([multiple]):hover {
+    border-color: var(--gold);
+    background-color: var(--raised);
+  }
+  select:not([multiple]):open {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 26%, transparent);
+  }
+  select:not([multiple])::picker-icon {
+    color: var(--muted);
+    transition: transform 220ms cubic-bezier(.22, 1, .36, 1), color 160ms ease;
+  }
+  select:not([multiple]):open::picker-icon {
+    transform: rotate(180deg);
+    color: var(--gold);
+  }
+  select:not([multiple])::picker(select) {
+    margin-block-start: 6px;
+    min-width: anchor-size(width);
+    background: color-mix(in srgb, var(--surface) 96%, var(--bg));
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+    transform-origin: top center;
+    transition:
+      opacity 180ms cubic-bezier(.22, 1, .36, 1),
+      transform 220ms cubic-bezier(.22, 1, .36, 1),
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+  select:not([multiple]):open::picker(select) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  @starting-style {
+    select:not([multiple]):open::picker(select) {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+    }
+  }
+  select:not([multiple]) option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, transform 150ms cubic-bezier(.22, 1, .36, 1);
+  }
+  select:not([multiple]) option:hover,
+  select:not([multiple]) option:focus-visible {
+    background: var(--raised);
+    transform: translateX(3px);
+  }
+  select:not([multiple]) option:checked {
+    background: color-mix(in srgb, var(--gold) 20%, var(--raised));
+    color: var(--text);
+    font-weight: 600;
+  }
+  select:not([multiple]) option::checkmark {
+    order: 2;
+    margin-inline-start: auto;
+    color: var(--gold);
+    font-size: 12px;
+  }
+  :root[data-season="christmas"] select:not([multiple])::picker(select) {
+    border-color: rgba(229, 190, 106, 0.36);
+    box-shadow: 0 18px 40px rgba(2, 10, 8, 0.58), inset 0 1px 0 rgba(242, 212, 145, 0.22);
+  }
+  :root[data-season="newyear"] select:not([multiple])::picker(select) {
+    border-color: rgba(240, 201, 115, 0.38);
+    box-shadow: 0 18px 40px rgba(4, 6, 16, 0.62), inset 0 1px 0 rgba(250, 224, 160, 0.24);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    select:not([multiple]):open option {
+      animation: portfolio-select-opt-in 210ms cubic-bezier(.22, 1, .36, 1) backwards;
+    }
+    select:not([multiple]):open option:nth-child(1) { animation-delay: 20ms; }
+    select:not([multiple]):open option:nth-child(2) { animation-delay: 44ms; }
+    select:not([multiple]):open option:nth-child(3) { animation-delay: 68ms; }
+    select:not([multiple]):open option:nth-child(4) { animation-delay: 92ms; }
+    select:not([multiple]):open option:nth-child(5) { animation-delay: 116ms; }
+    select:not([multiple]):open option:nth-child(6) { animation-delay: 140ms; }
+    select:not([multiple]):open option:nth-child(n+7) { animation-delay: 164ms; }
+  }
+  @keyframes portfolio-select-opt-in {
+    from { opacity: 0; transform: translateY(-5px); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights span,
+  .ny-shimmer span {
+    animation: none;
+  }
+  select:not([multiple]),
+  select:not([multiple])::picker(select),
+  select:not([multiple])::picker-icon,
+  select:not([multiple]) option {
+    animation: none;
+    transition: none;
+  }
+}
