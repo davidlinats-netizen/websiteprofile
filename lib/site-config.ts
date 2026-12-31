@@ -62,6 +62,16 @@ export const toolLogos = [
     "category": "editing"
   },
   {
+    "name": "Premiere Pro",
+    "file": "adobe-premiere-pro.webp",
+    "category": "editing"
+  },
+  {
+    "name": "After Effects",
+    "file": "adobe-after-effects.svg",
+    "category": "editing"
+  },
+  {
     "name": "Descript",
     "file": "descript.svg",
     "category": "editing"

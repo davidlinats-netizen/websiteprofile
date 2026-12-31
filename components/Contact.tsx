@@ -41,6 +41,6 @@ export function Contact() {
         </form>
       </div>
     </div>
-    <footer className="site-footer"><a href="#home" className="wordmark" aria-label="DAVID home">DAVID</a><span><small className="footer-copyright">&copy; 2026 David Linatoc. All rights reserved.</small></span></footer>
+    <footer className="site-footer"><a href="#home" className="wordmark" aria-label="DAVID home">DAVID</a><span><small className="footer-copyright">&copy; 2027 David Linatoc. All rights reserved.</small></span></footer>
   </div></section>;
 }

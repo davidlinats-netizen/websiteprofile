@@ -19,8 +19,8 @@ export const metadata: Metadata = {
   openGraph: { title: "DAVID | Your ideas Worth watching", description: siteConfig.introduction, type: "website" },
   robots: { index: true, follow: true },
 };
-const themeScript = `(function(){try{var t=localStorage.getItem('daviid-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';var s=localStorage.getItem('daviid-season');document.documentElement.dataset.season=(s==='none'||s==='christmas'||s==='newyear')?s:'christmas'}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.season='christmas'}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('daviid-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';localStorage.removeItem('daviid-season')}catch(e){document.documentElement.dataset.theme='dark'}document.documentElement.dataset.season='newyear'})()`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-theme="dark" data-season="christmas" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body className={`${display.variable} ${body.variable}`}><a className="skip-link" href="#main">Skip to content</a><ThemeProvider><PortfolioProvider><SeasonalOverlay />{children}</PortfolioProvider></ThemeProvider></body></html>;
+  return <html lang="en" data-theme="dark" data-season="newyear" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body className={`${display.variable} ${body.variable}`}><a className="skip-link" href="#main">Skip to content</a><ThemeProvider><PortfolioProvider><SeasonalOverlay />{children}</PortfolioProvider></ThemeProvider></body></html>;
 }

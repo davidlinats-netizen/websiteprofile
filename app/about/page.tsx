@@ -10,6 +10,6 @@ export const metadata: Metadata = { title: "About David | DAVID", description: "
 export default function AboutPage() {
   return <><BlueprintBackground /><Header isAboutPage /><main id="main" className="about-page">
     <About />
-    <footer className="container site-footer"><Link className="wordmark" href="/" aria-label="DAVID home">DAVID</Link><span>&copy; 2026 David Linatoc. All rights reserved.</span></footer>
+    <footer className="container site-footer"><Link className="wordmark" href="/" aria-label="DAVID home">DAVID</Link><span>&copy; 2027 David Linatoc. All rights reserved.</span></footer>
   </main></>;
 }

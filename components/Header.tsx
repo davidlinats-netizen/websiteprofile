@@ -4,24 +4,20 @@ import Link from "next/link";
 
 import { List, X } from "@phosphor-icons/react";
 import { useId, useState } from "react";
-import { useTheme, type Season } from "./ThemeProvider";
-
-const SEASON_CHOICES: { id: Season; label: string; shortLabel?: string }[] = [
-  { id: "none", label: "Classic" },
-  { id: "christmas", label: "Xmas" },
-  { id: "newyear", label: "New Year", shortLabel: "NY" },
-];
+import { useTheme } from "./ThemeProvider";
 
 export function Header({ isAboutPage = false }: { isAboutPage?: boolean }) {
-  const { theme, toggle, season, setSeason } = useTheme();
+  const { theme, toggle } = useTheme();
   const cutout = useId();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  function triggerCelebration() {
+    window.dispatchEvent(new Event("portfolio-ny-celebrate"));
+  }
+
   return <header className="site-header" onKeyDown={event => { if (event.key === "Escape") setMenuOpen(false); }}>
-    <div className="xmas-lights" aria-hidden="true">
-      {Array.from({ length: 16 }, (_, idx) => <span key={idx} />)}
-    </div>
     <div className="ny-shimmer" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, idx) => <span key={idx} />)}
+      {Array.from({ length: 14 }, (_, idx) => <span key={idx} />)}
     </div>
     <div className="header-inner container">
       <Link className="wordmark" href={isAboutPage ? "/" : "#home"} aria-label="DAVID home" onClick={() => setMenuOpen(false)}>DAVID</Link>
@@ -29,25 +25,16 @@ export function Header({ isAboutPage = false }: { isAboutPage?: boolean }) {
         {[ ["About", "about"], ["Work", "work"], ["Services", "services"], ["Tools", "tools"], ["Contact", "contact"] ].map(([label, id]) => <Link key={id} href={id === "about" ? "/about" : `${isAboutPage ? "/" : ""}#${id === "contact" ? "whatsapp-contact" : id}`} aria-current={id === "about" && isAboutPage ? "page" : undefined} onClick={event => { setMenuOpen(false); if (id === "contact" && !isAboutPage && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); history.replaceState(null, "", "#whatsapp-contact"); window.dispatchEvent(new Event("portfolio-contact")); } }}>{label}</Link>)}
       </nav>
       <div className="header-actions">
-        <div className="season-pills" role="group" aria-label="Seasonal theme">
-          {SEASON_CHOICES.map(choice => (
-            <button
-              key={choice.id}
-              type="button"
-              data-season-choice={choice.id}
-              aria-pressed={season === choice.id}
-              aria-label={`${choice.label} theme`}
-              onClick={() => setSeason(choice.id)}
-            >
-              {choice.shortLabel ? (
-                <>
-                  <span className="season-label-full">{choice.label}</span>
-                  <span className="season-label-short" aria-hidden="true">{choice.shortLabel}</span>
-                </>
-              ) : choice.label}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="ny-year-badge"
+          onClick={triggerCelebration}
+          aria-label="Happy New Year 2027 — launch celebratory fireworks"
+          title="Happy New Year 2027"
+        >
+          <span className="ny-year-star" aria-hidden="true" />
+          <span>2027</span>
+        </button>
         <button type="button" className="icon-button theme-toggle" onClick={event => toggle(event.currentTarget)} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <mask id={cutout} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
